@@ -1,26 +1,26 @@
 {
   "7a3d431e565207e6": {
-    "checkinDays": 9,
+    "checkinDays": 10,
     "firstDate": "2026-11-21",
-    "lastDate": "2026-11-29",
+    "lastDate": "2026-11-30",
     "lastBalance": 25000,
-    "cumPoints": 45000,
+    "cumPoints": 50000,
     "lastDaily": 5000
   },
   "e7903bcc69df56df": {
-    "checkinDays": 9,
+    "checkinDays": 10,
     "firstDate": "2026-11-21",
-    "lastDate": "2026-11-29",
+    "lastDate": "2026-11-30",
     "lastBalance": 30000,
-    "cumPoints": 45000,
+    "cumPoints": 50000,
     "lastDaily": 5000
   },
   "6343051f1e9dea5c": {
-    "checkinDays": 9,
+    "checkinDays": 10,
     "firstDate": "2026-11-21",
-    "lastDate": "2026-11-29",
+    "lastDate": "2026-11-30",
     "lastBalance": 30000,
-    "cumPoints": 45000,
+    "cumPoints": 50000,
     "lastDaily": 5000
   }
 }
