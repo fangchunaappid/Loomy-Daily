@@ -1,0 +1,67 @@
+name: _migrate_tokens
+
+# 临时工作流：把 LOOMY_TOKENS 第 1、3 行的 session 换成新登录的 session，
+# 第 2 行（190****6381）原样保留，然后直接写回 Secret。用完即删。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Merge and update secret
+        env:
+          LOOMY_TOKENS: ${{ secrets.LOOMY_TOKENS }}
+          TMP_ACC1: ${{ secrets.TMP_ACC1 }}
+          TMP_ACC3: ${{ secrets.TMP_ACC3 }}
+          TMP_GH_PAT: ${{ secrets.TMP_GH_PAT }}
+        run: |
+          pip install --quiet pynacl
+          python - <<'PY'
+          import base64, json, os, time, urllib.request
+          from nacl import encoding, public
+
+          old = [line for line in os.environ["LOOMY_TOKENS"].strip().splitlines() if line.strip()]
+          if len(old) != 3:
+              raise SystemExit("FAIL 期望 3 行，实际 %d 行，已中止（不写入）" % len(old))
+
+          rows = [[p.strip() for p in line.split("|")] for line in old]
+          if len(rows[1]) < 2 or "190" not in rows[1][0]:
+              raise SystemExit("FAIL 第 2 行备注不是 190****6381（实际 %r），顺序可能变了，已中止" % rows[1][0])
+          if os.environ["TMP_ACC1"].strip() == rows[0][1].strip():
+              raise SystemExit("FAIL 账号 1 新 session 与旧值相同，未登录成功，已中止")
+
+          expires = int((time.time() + 14 * 86400) * 1000)
+          rows[0] = [rows[0][0], os.environ["TMP_ACC1"].strip(), str(expires)]
+          rows[2] = [rows[2][0], os.environ["TMP_ACC3"].strip(), str(expires)]
+          new_value = "\n".join("|".join(r) for r in rows)
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["TMP_GH_PAT"]
+
+          def api(path, method="GET", data=None):
+              req = urllib.request.Request(
+                  "https://api.github.com" + path, method=method,
+                  headers={"Authorization": "Bearer " + token,
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json", "User-Agent": "wb"})
+              body = json.dumps(data).encode() if data is not None else None
+              with urllib.request.urlopen(req, body, timeout=30) as resp:
+                  raw = resp.read()
+                  return resp.status, (json.loads(raw) if raw else {})
+
+          _, pk = api("/repos/%s/actions/secrets/public-key" % repo)
+          pub = public.PublicKey(pk["key"].encode(), encoding.Base64Encoder())
+          sealed = base64.b64encode(public.SealedBox(pub).encrypt(new_value.encode())).decode()
+          status, _ = api("/repos/%s/actions/secrets/LOOMY_TOKENS" % repo, "PUT",
+                          {"encrypted_value": sealed, "key_id": pk["key_id"]})
+          print("secret update HTTP", status)
+          for r in rows:
+              print("line:", r[0], "expires:",
+                    time.strftime("%Y-%m-%d", time.localtime(int(r[2]) / 1000)),
+                    "session_len:", len(r[1]))
+          PY
