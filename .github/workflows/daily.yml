@@ -4,6 +4,9 @@ on:
   # 北京时间 每天 08:45（cron 用 UTC）
   schedule:
     - cron: "45 0 * * *"
+    # 北京时间 09:15 补跑：偶发网络超时（Read timed out）导致某账号漏签时，这一次会补上；
+    # 已签到的账号会显示「今日已签（跳过）」，不会重复加分
+    - cron: "15 1 * * *"
   workflow_dispatch:
 
 permissions:
