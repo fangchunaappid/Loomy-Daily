@@ -22,5 +22,21 @@
     "lastBalance": 30000,
     "cumPoints": 75000,
     "lastDaily": 5000
+  },
+  "8b4e0b9748663c33": {
+    "checkinDays": 1,
+    "firstDate": "2026-12-05",
+    "lastDate": "2026-12-05",
+    "lastBalance": 25000,
+    "lastDaily": 5000,
+    "cumPoints": 5000
+  },
+  "94781373b095a85d": {
+    "checkinDays": 1,
+    "firstDate": "2026-12-05",
+    "lastDate": "2026-12-05",
+    "lastBalance": 30000,
+    "lastDaily": 5000,
+    "cumPoints": 5000
   }
 }
