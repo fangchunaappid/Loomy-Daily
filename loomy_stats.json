@@ -40,27 +40,27 @@
     "cumPoints": 70000
   },
   "33766ce4f56d0279": {
-    "checkinDays": 6,
+    "checkinDays": 7,
     "firstDate": "2026-12-18",
-    "lastDate": "2026-12-23",
+    "lastDate": "2026-12-24",
     "lastBalance": 26000,
     "lastDaily": 5000,
-    "cumPoints": 30000
+    "cumPoints": 35000
   },
   "ef346bc802e53849": {
-    "checkinDays": 6,
+    "checkinDays": 7,
     "firstDate": "2026-12-18",
-    "lastDate": "2026-12-23",
-    "lastBalance": 30915,
-    "lastDaily": 4915,
-    "cumPoints": 30000
+    "lastDate": "2026-12-24",
+    "lastBalance": 31000,
+    "lastDaily": 5000,
+    "cumPoints": 35000
   },
   "dbb24867a1152d61": {
-    "checkinDays": 6,
+    "checkinDays": 7,
     "firstDate": "2026-12-18",
-    "lastDate": "2026-12-23",
-    "lastBalance": 30858,
-    "lastDaily": 4858,
-    "cumPoints": 30000
+    "lastDate": "2026-12-24",
+    "lastBalance": 31000,
+    "lastDaily": 5000,
+    "cumPoints": 35000
   }
 }
